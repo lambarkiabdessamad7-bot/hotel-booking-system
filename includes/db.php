@@ -1,11 +1,5 @@
 <?php
 
-/**
- * Hide PHP errors/warnings/notices from visitors and log them instead.
- * Applies everywhere, since every page (root and admin) includes this
- * file. Does not change any page's logic - only what happens when an
- * unexpected error occurs.
- */
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 ini_set('error_log', __DIR__ . '/../storage/php_errors.log');

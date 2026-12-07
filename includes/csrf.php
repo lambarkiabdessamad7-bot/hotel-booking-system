@@ -1,15 +1,5 @@
 <?php
-/**
- * includes/csrf.php
- *
- * Shared CSRF helpers for the customer-facing pages (login, register,
- * booking, password reset flow). Mirrors the same approach already
- * used in admin/includes/auth.php, kept as a separate small file here
- * since these pages don't share one common "logged in" guard the way
- * the admin pages do.
- *
- * Assumes a session has already been started by the including page.
- */
+
 
 if (!function_exists('csrf_token')) {
     function csrf_token(): string
