@@ -1,0 +1,16 @@
+# Uploaded room images must never be executable as scripts, even if a
+# malicious file were ever uploaded. This is a defense-in-depth layer
+# on top of the extension/MIME/size validation in admin/add-room.php
+# and admin/edit-room.php - images are still served normally.
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+
+<FilesMatch "\.(php|php3|php4|php5|php7|phtml|pl|py|cgi|asp|sh)$">
+    Require all denied
+</FilesMatch>

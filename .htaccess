@@ -1,0 +1,18 @@
+# Block direct download of files that should never be served to a
+# visitor - the SQL schema dump (which includes seed data and an
+# admin password) and dependency/version-control metadata.
+
+<FilesMatch "\.(sql|md|lock|log)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^composer\.(json|lock)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^\.git/ - [F,L]
+</IfModule>
+
+Options -Indexes
